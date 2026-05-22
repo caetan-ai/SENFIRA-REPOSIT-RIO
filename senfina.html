@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- BLOQUEIA ZOOM -->
+  <meta 
+    name="viewport" 
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <title>05/06/26</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html, body{
+      width:100%;
+      height:100%;
+      overflow:hidden;
+
+      /* REMOVE GESTOS DE ZOOM */
+      touch-action:manipulation;
+
+      /* REMOVE SELEÇÃO ACIDENTAL */
+      -webkit-user-select:none;
+      -ms-user-select:none;
+      user-select:none;
+
+      /* REMOVE HIGHLIGHT MOBILE */
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    body{
+      background:#000;
+      font-family:Arial, Helvetica, sans-serif;
+      position:relative;
+    }
+
+    /* DATA */
+    .date{
+      position:absolute;
+      top:80px;
+      left:50%;
+      transform:translateX(-50%);
+
+      color:white;
+      font-size:32px;
+      letter-spacing:6px;
+      font-weight:300;
+    }
+
+    /* ESPIRAL */
+    .spiral{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+
+      width:340px;
+      height:auto;
+
+      object-fit:contain;
+
+      /* REMOVE BRILHO */
+      filter:brightness(0.85);
+
+      /* FUNDE COM O FUNDO */
+      opacity:0.9;
+      mix-blend-mode:screen;
+
+      pointer-events:none;
+    }
+
+    /* TEXTO ESCONDIDO */
+    .hidden-text{
+      position:absolute;
+      bottom:25px;
+      left:25px;
+
+      max-width:520px;
+
+      color:#000;
+      background:#000;
+
+      font-size:14px;
+      line-height:1.8;
+      letter-spacing:1px;
+
+      /* PERMITE SELECIONAR SÓ O TEXTO */
+      user-select:text;
+      -webkit-user-select:text;
+
+      cursor:text;
+    }
+
+    /* APARECE AO SELECIONAR */
+    .hidden-text::selection{
+      color:#1e90ff;
+      background:#000;
+    }
+
+    .hidden-text::-moz-selection{
+      color:#1e90ff;
+      background:#000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- DATA -->
+  <div class="date">
+    05/06/26
+  </div>
+
+  <!-- IMAGEM DA ESPIRAL -->
+  <img 
+    src="https://i.pinimg.com/736x/d1/94/8e/d1948e098541885acfc1b4a567f450a5.jpg"
+    alt="Espiral"
+    class="spiral"
+  >
+
+  <!-- TEXTO ESCONDIDO -->
+  <div class="hidden-text">
+    - --. .- .-. -.. .- -. - --- / -.. . / .-.. .- / ... . -. ..-. .. -. . -.-. --- --..-- / -.- .-. . .. -. - --- --..-- / -- .- -. .- -. - --- / -.. . / -.. .. --- .--- --..-- / -.- .- .--- / .--. .- - .-. --- / -.. . / . - . .-. -. . -.-. --- .-.-.- / .-.. .. --..-- / -.- .. ..- / ...- --- -.- .- ... / .-.. .- / -... .- .-.. -.. .- .- -. / ..-. .. -. --- -. / .--. --- .-. / -.- . / .-.. .- / . - . .-. -. .- / -.- --- -- . -. -.-. .. / .--. --- ...- ..- / .- .-.. ...- . -. .. .-.-.-
+  </div>
+
+  <script>
+    // BLOQUEIA ZOOM POR GESTOS (iPhone/Android)
+    document.addEventListener('gesturestart', function (e) {
+      e.preventDefault();
+    });
+
+    // BLOQUEIA DUPLO TOQUE
+    let lastTouchEnd = 0;
+
+    document.addEventListener('touchend', function (event) {
+      const now = (new Date()).getTime();
+
+      if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+      }
+
+      lastTouchEnd = now;
+    }, false);
+  </script>
+
+</body>
+</html>
